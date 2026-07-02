@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Portfolio - Video Editor CRT Style</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body class="crt-monitor">
+
+    <div class="crt-overlay"></div>
+
+    <div class="software-interface">
+        
+        <header class="top-bar">
+            <div class="menu-left">
+                <span class="project-title">PORTFOLIO_V2_CRT.prproj</span>
+                
+                <div class="menu-item-container">
+                    <span class="menu-item">Archivo</span>
+                    <div class="dropdown-menu">
+                        <a href="#" onclick="alert('Nuevo proyecto creado (simulado)')"><i class="fa-solid fa-file"></i> Nuevo Proyecto</a>
+                        <a href="#" onclick="window.location.reload()"><i class="fa-solid fa-rotate"></i> Reiniciar Interfaz</a>
+                        <hr class="dropdown-divider">
+                        <a href="#" onclick="window.close()"><i class="fa-solid fa-xmark"></i> Salir</a>
+                    </div>
+                </div>
+
+                <div class="menu-item-container">
+                    <span class="menu-item">Edición</span>
+                    <div class="dropdown-menu">
+                        <a href="#" onclick="alert('Deshacer acción')"><i class="fa-solid fa-arrow-rotate-left"></i> Deshacer</a>
+                        <a href="#" onclick="alert('Rehacer acción')"><i class="fa-solid fa-arrow-rotate-right"></i> Rehacer</a>
+                        <hr class="dropdown-divider">
+                        <a href="#" onclick="navigator.clipboard.writeText(window.location.href); alert('¡Enlace del portfolio copiado!')"><i class="fa-solid fa-copy"></i> Copiar Link</a>
+                    </div>
+                </div>
+
+                <div class="menu-item-container">
+                    <span class="menu-item">Composición</span>
+                    <div class="dropdown-menu">
+                        <a href="#" onclick="alert('Ajustes: 1080p - 60 FPS')"><i class="fa-solid fa-gear"></i> Ajustes de Compo</a>
+                        <a href="#" onclick="alert('Duración: 00:04:20:00')"><i class="fa-solid fa-clock"></i> Ver Duración</a>
+                    </div>
+                </div>
+
+                <div class="menu-item-container">
+                    <span class="menu-item">Efectos</span>
+                    <div class="dropdown-menu">
+                        <a href="#" onclick="document.body.classList.toggle('crt-monitor'); alert('Efecto CRT Alternado')"><i class="fa-solid fa-tv"></i> Alternar Capa CRT</a>
+                        <a href="#" onclick="alert('Filtros de color cargados')"><i class="fa-solid fa-palette"></i> LUTs de Color</a>
+                    </div>
+                </div>
+
+                <div class="menu-item-container">
+                    <span class="menu-item">Render</span>
+                    <div class="dropdown-menu">
+                        <a href="#" onclick="alert('Compilando portfolio... ¡Todo en orden!')"><i class="fa-solid fa-play"></i> Procesar Cola</a>
+                        <a href="https://github.com" target="_blank"><i class="fa-solid fa-download"></i> Exportar Código (GitHub)</a>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-right">
+                <span class="live-indicator"></span>
+                <span class="live-text">CRT_PREVIEW_ON (2026)</span>
+            </div>
+        </header>
+
+        <div class="workspace-middle">
+            
+            <section class="panel panel-left">
+                <div class="panel-header">
+                    <span class="panel-title"><i class="fa-solid fa-folder-open icon-accent"></i> PANEL DE PROYECTO</span>
+                    <span class="panel-tag">Media bin</span>
+                </div>
+                <div class="panel-content">
+                    <p class="section-subtitle">Ajustes preestablecidos / Skills</p>
+                    <div class="media-list">
+                        <div class="media-item">
+                            <i class="fa-solid fa-code icon-blue"></i>
+                            <span>Desarrollo Frontend</span>
+                        </div>
+                        <div class="media-item">
+                            <i class="fa-solid fa-database icon-orange"></i>
+                            <span>Base de Datos</span>
+                        </div>
+                        <div class="media-item">
+                            <i class="fa-solid fa-layer-group icon-purple"></i>
+                            <span>Diseño de Arquitectura</span>
+                        </div>
+                        <div class="media-item">
+                            <i class="fa-solid fa-terminal icon-green"></i>
+                            <span>Backend Core</span>
+                        </div>
+                    </div>
+                 
+                    <div class="render-status-box">
+                        <div class="render-text-row">
+                            <span>Estado del Motor:</span>
+                            <span class="accent-text">Listo para compilar</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel panel-center">
+                <div class="panel-header monitor-header">
+                    <span><span class="dot-live">●</span> Monitor: Presentación_Personal.mp4</span>
+                    <span>1080p - 60 FPS [CRT MODE]</span>
+                </div>
+                
+                <div class="monitor-screen">
+                    <canvas id="hackerCanvas"></canvas>
+
+                    <div class="monitor-content">
+                        <h1 class="glitch-title">JESUS FERNANDEZ</h1>
+                        <p class="role-subtitle">Desarrollador/Programador & Editor Creativo</p>
+                        <p class="bio-text">"Soy un chico con un buen trabajo en equipo,paciente, con una gran creatividad a la hora de realizar proyectos. Me gusta dar siempre el maximo de mi."</p>
+                        
+                        <div class="video-container-frame">
+                            <video id="portfolioVideo" src="videos/Video de Jesú.mp4" poster="imagenes/portada.jpg">
+                                Tu navegador no soporta videos en HTML5.
+                            </video>
+                        </div>
+                    </div>
+                </div>
+       
+                <div class="playback-bar-panel">
+                    <div class="playback-controls-wrapper">
+                        <div class="playback-controls">
+                            <button class="control-btn" id="btnPrev"><i class="fa-solid fa-backward"></i></button>
+                            <button class="control-btn play-btn" id="btnPlay"><i class="fa-solid fa-play"></i></button>
+                            <button class="control-btn" id="btnNext"><i class="fa-solid fa-forward"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="timebar-container">
+                        <span class="time-code" id="currentTimeCode">00:00:00:00</span>
+                        <div class="time-slider">
+                            <div class="time-scrubber" id="timeScrubber"></div>
+                        </div>
+                        <span class="time-code" id="durationTimeCode">00:00:00:00</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel panel-right">
+                <div class="panel-header">
+                    <span class="panel-title"><i class="fa-solid fa-sliders icon-accent"></i> CONTROL DE EFECTOS</span>
+                </div>
+                <div class="panel-content">
+                    
+                    <p class="section-subtitle"> PROYECTOS WEB (Muestran Capturas)</p>
+                    <div class="projects-list" style="margin-bottom: 20px;">
+                        <div class="project-card card-cyan" data-type="web" data-src="imagenes/bibliotec.png">
+                            <h3 class="project-name"><i class="fa-solid fa-file-image text-cyan"></i> Bibliotec</h3>
+                            <p class="project-desc">Biblioteca Virtual Escuela Tecnica N°5</p>
+                        </div>
+                        <div class="project-card card-yellow" data-type="web" data-src="imagenes/museo.png">
+                            <h3 class="project-name"><i class="fa-solid fa-file-image text-yellow"></i> Museo Web </h3>
+                            <p class="project-desc">Museo Ciencias Naturales</p>
+                        </div>
+                    </div>
+
+                    <p class="section-subtitle"> PRODUCCIONES DE VIDEO (Muestran Video)</p>
+                    <div class="projects-list">
+                        <div class="project-card card-magenta" data-type="video" data-src="videos/Peaky Blinder.mp4 ">
+                            <h3 class="project-name"><i class="fa-solid fa-file-video text-magenta"></i> Video Humoristico Peaky Blinder</h3>
+                            <p class="project-desc">Efectos visuales/sonido y cortes constantes</p>
+                        </div>
+                    </div>
+
+                    <div class="export-section">
+                        <p class="section-subtitle">Informacion Personal</p>
+                        <div class="export-buttons">
+                            <a href="[TU_LINKEDIN]" target="_blank" class="export-btn">
+                                <i class="fa-brands fa-linkedin"></i> LinkedIn
+                            </a>
+                            <a href="https://github.com/JesusFer1" target="_blank" class="export-btn">
+                                <i class="fa-brands fa-github"></i> GitHub
+                            </a>
+                            <a href="documentos/Currículum CV Jesús Fernández _20260316_092350_0000.pdf_20260330_121239_0000.pdf" target="_blank" class="export-btn">
+                                <i class="fa-brands fa-download"></i> CV
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <footer class="timeline-panel">
+            <div class="panel-header timeline-header">
+                <span class="panel-title"><i class="fa-solid fa-film icon-accent"></i> TIMELINE: EXPERIENCIA</span>
+                <span class="time-code">00:02:15:00</span>
+            </div>
+            <div class="timeline-tracks">
+                <div class="track-row">
+                    <div class="track-label">V1</div>
+                    <div class="track-area">
+                        <div class="timeline-block block-indigo" style="left: 10%; width: 45%;" title="Tu Institución Educativa">
+                            Estudiante Tecnica n°5 Berazategui
+                        </div>
+                    </div>
+                </div>
+                <div class="track-row">
+                    <div class="track-label">A1</div>
+                    <div class="track-area">
+                        <div class="timeline-block block-emerald" style="left: 40%; width: 50%;" title="Tu experiencia laboral o logros">
+                            [2026] - Desarrollador Técnico 
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <div id="previewModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span id="modalTitle">[Vista Previa de Origen]</span>
+                <button id="closeModalBtn" class="modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <img id="previewImage" src="" alt="Captura del proyecto Web" style="display: none;">
+                <video id="previewVideo" controls autoplay loop muted style="display: none; width: 100%; max-height: 75vh; object-fit: contain; border-radius: 4px;"></video>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+         
+            const canvas = document.getElementById('hackerCanvas');
+            const ctx = canvas.getContext('2d');
+
+            function resizeCanvas() {
+                const parent = canvas.parentElement;
+                canvas.width = parent.clientWidth;
+                canvas.height = parent.clientHeight;
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            const binaryChars = ['0', '1'];
+            const fontSize = 11;
+            let columns = canvas.width / fontSize;
+            let rainDrops = [];
+
+            function initDrops() {
+                columns = canvas.width / fontSize;
+                rainDrops = [];
+                for (let x = 0; x < columns; x++) {
+                    rainDrops[x] = Math.random() * -100;
+                }
+            }
+            initDrops();
+            window.addEventListener('resize', initDrops);
+
+            function drawHackerRain() {
+                ctx.fillStyle = 'rgba(11, 11, 13, 0.08)'; 
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ctx.font = 'bold ' + fontSize + 'px monospace';
+
+                for (let i = 0; i < rainDrops.length; i++) {
+                    const text = binaryChars[Math.floor(Math.random() * binaryChars.length)];
+                    ctx.fillStyle = i % 3 === 0 ? 'rgba(144, 97, 249, 0.14)' : 'rgba(34, 197, 94, 0.11)';
+                    ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+
+                    if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.98) {
+                        rainDrops[i] = 0;
+                    }
+                    rainDrops[i]++;
+                }
+            }
+            setInterval(drawHackerRain, 30);
+
+            const projectCards = document.querySelectorAll('.project-card');
+            const modal = document.getElementById('previewModal');
+            const previewImage = document.getElementById('previewImage');
+            const previewVideo = document.getElementById('previewVideo');
+            const modalTitle = document.getElementById('modalTitle');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+
+            projectCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const projectType = card.getAttribute('data-type'); 
+                    const sourceUrl = card.getAttribute('data-src'); 
+                    const projectName = card.querySelector('.project-name').innerText || card.querySelector('.project-name').textContent;
+                    
+                    previewImage.style.display = 'none';
+                    previewVideo.style.display = 'none';
+                    previewVideo.pause();
+                    previewVideo.src = "";
+
+                    if (sourceUrl) {
+                        modalTitle.textContent = `Previsualización de Clip: ${projectName.trim()}`;
+                        
+                        if (projectType === 'video') {
+                            previewVideo.src = sourceUrl;
+                            previewVideo.style.display = 'block';
+                            previewVideo.play();
+                        } else {
+                            previewImage.src = sourceUrl;
+                            previewImage.style.display = 'block';
+                        }
+                        modal.classList.add('active'); 
+                    }
+                });
+            });
+
+            function shutModal() {
+                modal.classList.remove('active');
+                previewVideo.pause();
+                previewVideo.src = "";
+            }
+
+            closeModalBtn.addEventListener('click', shutModal);
+            modal.addEventListener('click', (e) => { if (e.target === modal) shutModal(); });
+
+            const menuContainers = document.querySelectorAll('.menu-item-container');
+            menuContainers.forEach(container => {
+                const btn = container.querySelector('.menu-item');
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    menuContainers.forEach(other => {
+                        if(other !== container) other.classList.remove('active');
+                    });
+                    container.classList.toggle('active');
+                });
+            });
+            document.addEventListener('click', () => {
+                menuContainers.forEach(container => container.classList.remove('active'));
+            });
+
+            const video = document.getElementById('portfolioVideo');
+            const btnPlay = document.getElementById('btnPlay');
+            const playIcon = btnPlay.querySelector('i');
+            const btnPrev = document.getElementById('btnPrev');
+            const btnNext = document.getElementById('btnNext');
+            
+            const currentTimeCode = document.getElementById('currentTimeCode');
+            const durationTimeCode = document.getElementById('durationTimeCode');
+            const timeScrubber = document.getElementById('timeScrubber');
+
+            function formatTimeCode(seconds) {
+                if (isNaN(seconds)) return "00:00:00:00";
+                const date = new Date(seconds * 1000);
+                const hh = String(date.getUTCHours()).padStart(2, '0');
+                const mm = String(date.getUTCMinutes()).padStart(2, '0');
+                const ss = String(date.getUTCSeconds()).padStart(2, '0');
+                const ff = String(Math.floor((seconds % 1) * 60)).padStart(2, '0');
+                return `${hh}:${mm}:${ss}:${ff}`;
+            }
+
+            function togglePlay() {
+                if (video.paused) {
+                    video.play();
+                    playIcon.className = 'fa-solid fa-pause';
+                } else {
+                    video.pause();
+                    playIcon.className = 'fa-solid fa-play';
+                }
+            }
+
+            btnPlay.addEventListener('click', togglePlay);
+            video.addEventListener('click', togglePlay);
+
+            video.addEventListener('timeupdate', () => {
+                currentTimeCode.textContent = formatTimeCode(video.currentTime);
+                const percentage = (video.currentTime / video.duration) * 100;
+                timeScrubber.style.left = `${percentage}%`;
+            });
+
+            video.addEventListener('loadedmetadata', () => {
+                durationTimeCode.textContent = formatTimeCode(video.duration);
+            });
+
+            btnPrev.addEventListener('click', () => { video.currentTime -= 5; });
+            btnNext.addEventListener('click', () => { video.currentTime += 5; });
+            
+            video.addEventListener('ended', () => {
+                playIcon.className = 'fa-solid fa-play';
+                video.currentTime = 0;
+            });
+        });
+    </script>
+</body>
+</html>
